@@ -76,14 +76,7 @@ describe("RedirecionaPorPerfil", () => {
       screen.getByLabelText(/o escritório lança uma coleta/)
     ).toHaveAttribute("src", "/demonstracao.mp4")
     expect(screen.queryByText("Tela de login")).not.toBeInTheDocument()
-  })
-
-  it("da demonstração, o botão Entrar leva para o login", async () => {
-    abrir("/")
-    await userEvent.click(
-      screen.getByRole("button", { name: "Entrar no sistema" })
-    )
-    expect(screen.getByText("Tela de login")).toBeVisible()
+    expect(screen.queryByRole("button")).not.toBeInTheDocument()
   })
 
   it("manda cada perfil para a sua área", () => {
