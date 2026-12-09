@@ -1,10 +1,5 @@
-import { LogInIcon } from "lucide-react"
-import { Link } from "react-router"
-
-import { Button } from "@/components/ui/button"
-
-// Quem abre o sistema sem login (ex.: QR Code do banner do TCC) vê o vídeo do
-// escritório e do motorista lado a lado e o botão para entrar
+// Quem abre o sistema sem login (ex.: QR Code do banner do TCC) vê só o vídeo
+// do escritório e do motorista lado a lado
 export function DemonstracaoPage() {
   return (
     <main className="mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center gap-6 p-4">
@@ -28,10 +23,6 @@ export function DemonstracaoPage() {
         controls
         className="w-full rounded-lg border shadow-lg"
       />
-      <Button size="lg" render={<Link to="/login" />} nativeButton={false}>
-        <LogInIcon data-icon="inline-start" />
-        Entrar no sistema
-      </Button>
     </main>
   )
 }
