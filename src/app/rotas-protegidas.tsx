@@ -4,6 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useAuth } from "@/features/auth/auth-provider"
+import { DemonstracaoPage } from "@/features/demonstracao/demonstracao-page"
 import type { Perfil } from "@/lib/supabase"
 
 function Carregando() {
@@ -24,12 +25,13 @@ export function ExigePerfil({ perfil }: { perfil: Perfil }) {
   return <Outlet />
 }
 
-// Página inicial: manda cada perfil para a sua área
+// Página inicial: manda cada perfil para a sua área; sem login, mostra o vídeo
+// de demonstração (é o endereço do QR Code do banner)
 export function RedirecionaPorPerfil() {
   const { carregando, session, funcionario, sair } = useAuth()
 
   if (carregando) return <Carregando />
-  if (!session) return <Navigate to="/login" replace />
+  if (!session) return <DemonstracaoPage />
   if (funcionario) return <Navigate to={`/${funcionario.perfil}`} replace />
 
   return (
